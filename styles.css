@@ -570,7 +570,7 @@ footer {
     #restart {
         font-size: 24px; /* Adjust font size for mobile view */
         margin: 10px auto; /* Reduce the margin for mobile */
-        transform: translateY(50px); /* Ensure it does not shift vertically in mobile view */
+        transform: translateY(90px); /* Ensure it does not shift vertically in mobile view */
     }
     .difficulty-container {
         /* Keep buttons in a row */
