@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junkie Types</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS file -->
+    <link rel="icon" sizes="16x16" href="images/logo.png" type="image/png">
+
+</head>
+<body>
+<!-- Background Content -->
+<div class="background">
+    <div class="logo">
+        <div class="logo-header">
+            <img src="images/logo.png" alt="JunkieTypes Logo">
+            <h1>Junkie <span class="types">Types</span></h1>
+        </div>
+        <p>No distractions. Just you, the keyboard, and the flow.</p>
+    </div>
+</div>
+
+<!-- Typing Area -->
+<div class="typing-area" onclick="focusTypingArea()">
+    <p id="prompt-text">
+        <span id="text-cursor" contenteditable="true" spellcheck="false" onfocus="this.select()">This is a typing test. Type the text displayed here as fast and accurately as you can.</span>
+    </p>
+    <i id="restart" class="fas fa-redo" style="display: none; cursor: pointer;" title="Restart"></i>
+</div>
+
+<!-- Timer Selection -->
+<div id="timeOptions">
+    <span class="timeOption active" data-time="30">30</span> <!-- Set as active -->
+    <span class="timeOption" data-time="60">60</span>
+    <span class="timeOption" data-time="90">90</span>
+</div>
+
+
+
+<!-- Results Display -->
+<div id="results">
+    <span id="time">30s</span> <!-- Initialize timer to 30s -->
+    <span id="wpm">WPM: 0</span>
+    <span id="accuracy">Accuracy: 100%</span>
+</div>
+
+<div class="difficulty-container">
+    <button id="easyButton" class="toggle-button">Easy</button>
+    <button id="hardButton" class="toggle-button">Hard</button>
+</div>
+
+
+    <div class="difficulty-section easy-section" style="display: none;">
+        <h2>Easy Section</h2>
+        <p>This is an easy typing paragraph for practice. Focus on accuracy and comfort.</p>
+        <p>Another easy paragraph to help you improve your typing skills.</p>
+    </div>
+    
+    <div class="difficulty-section hard-section" style="display: none;">
+        <h2>Hard Section</h2>
+        <p>This is a hard typing paragraph that includes complex vocabulary and structure.</p>
+        <p>Practice with this hard paragraph to challenge your typing abilities and speed.</p>
+    </div>
+    
+    <div id="scoreDisplay"></div>
+    <div id="congratsDisplay"></div>
+    <div id="sprinkleContainer"></div>
+    <audio id="clapAudio" src="audios/clapping.wav" preload="auto"></audio>
+
+    <footer>
+        <div class="footer">
+            <!-- Discord Logo Link -->
+            <a href="https://discord.gg/p5ae9FZt" target="_blank" class="footer-link">
+                <img src="images/discord.png" alt="Discord Logo" class="footer-logo discord-logo">
+            </a>
+    
+            <!-- Developer Logo Link with Dialog Box -->
+            <a href="#" class="footer-link" id="developer-logo-link">
+                <img src="images/developer.png" alt="Developer Logo" class="footer-logo developer-logo">
+            </a>
+    
+            <!-- Dialog box for Developer Logo -->
+            <div id="developer-dialog" class="dialog-box">
+                <div class="dialog-content">
+                    <span class="close-dialog" id="close-dialog">&times;</span>
+                    <img src="images/Me.jpg" alt="Small Image" class="dialog-image">
+                    <h2>Hi, I’m Faizan!</h2>
+                    <p>Welcome to my typing speed website! This simple project helps you practice and improve your typing skills. I hope you find it helpful!</p>
+                </div>
+            </div>
+    
+            <!-- Gmail Logo Link -->
+            <a href="mailto:faizanwaris311@gmail.com" class="footer-link">
+                <img src="images/gmail.png" alt="Gmail Logo" class="footer-logo gmail-logo">
+            </a>
+    
+            <!-- Mute Button -->
+            <button id="muteButton">
+                <img id="speakerIcon" src="images/unmute.png" alt="Mute/Unmute" />
+            </button>
+        </div>
+    </footer>
+            <audio id="typingSound" src="audios/split-2.mp3" preload="auto"></audio>
+    
+    <script src="script.js"></script>   
+    
+</body>
+</html>

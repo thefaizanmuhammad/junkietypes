@@ -1,0 +1,801 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 130vh; /* Ensure the page is tall enough to scroll */
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background-color: #000000;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 90vh;
+    min-height: 90%;
+}
+
+.background {
+    transition: filter 0.3s ease;
+}
+
+.blur {
+    filter: blur(5px); /* Adjust the blur level */
+}
+
+.typing-area {
+    z-index: 1; /* Ensure the typing area is in front */
+}
+
+.logo {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.logo-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none; /* Prevent text selection */
+}
+
+.logo img {
+    height: 45px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    color: goldenrod; /* Color for 'Junkie' */
+    font-size: 35px;
+    margin: 0;
+    user-select: none; /* Prevent text selection */
+}
+
+.logo h1 .types {
+    color: white; /* Color for 'Types' */
+}
+
+
+.logo p {
+    color: rgb(60, 60, 60);
+    font-size: 15px;
+    margin-top: 20px;
+    text-align: center;
+    user-select: none; /* Prevent text selection */
+}
+
+#prompt-text {
+    font-size: 25px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin: 5px 0;
+    text-align: justify; /* Align text from both sides */
+    text-align-last: center; /* Last line aligned left */
+    max-width: 900px;
+    color: rgba(128, 128, 128, 0.7); /* A standard medium gray */
+    user-select: none; /* Prevent text selection */
+}
+
+@keyframes zoom-in {
+    0% {
+        transform: scale(1); /* Start at original size */
+    }
+    100% {
+        transform: scale(1.1); /* End at 120% size */
+    }
+}
+
+@keyframes zoom-out {
+    0% {
+        transform: scale(1.1); /* Start from the zoomed-in size */
+    }
+    100% {
+        transform: scale(1); /* Return to original size */
+    }
+}
+
+.zoom-in {
+    animation: zoom-in 0.5s forwards; /* Zoom-in animation */
+}
+
+.zoom-out {
+    animation: zoom-out 0.5s forwards; /* Zoom-out animation */
+}
+
+
+
+.typing-area {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center items horizontally */
+    margin-top: 20px; /* Optional: add some top margin */
+    padding: 0 5px; /* Decreased padding to reduce space from left and right */
+    font-family: monospace;
+}
+
+
+ /* Styling for the current word being typed */
+ .underline-current {
+     border-bottom: 5px solid #B8860B; /* Underline color */
+     transition: border-bottom 0.3s ease-in-out; /* Smooth transition */
+      }
+
+
+.light {
+    color: rgba(169, 169, 169, 0.8) /* This is a softer gray */
+    ;
+}
+
+.correct {
+    color: white; /* Bright white text */
+    font-weight: bold; /* Bold text */
+    text-shadow: 
+        0 0 1px rgba(255, 255, 255, 0.3), /* Reduced glow */
+        0 0 2px rgba(255, 255, 255, 0.2),
+        0 0 3px rgba(255, 255, 255, 0.1); /* Minimal glow */
+}
+
+
+.incorrect {
+    color: red;
+    font-weight: bold;
+    text-decoration:underline ;
+}
+
+.underline-red {
+    text-decoration: underline; /* Underline for incorrect characters */
+}
+
+
+/* Style for the score display */
+#scoreDisplay {
+    font-size: 24px;              /* Larger font size for visibility */
+    color: #B8860B;               /* Dark gray color for better readability */
+    text-align: center;           /* Center align the text */
+    margin: 5px 0;              /* Add spacing above and below */
+    padding: 10px;                /* Padding for better aesthetics */
+    font-weight: bold;            /* Make the score bold */
+    transform: translateY(0px);
+    user-select: none; /* Prevent text selection */
+}
+
+/* Style for the congratulations display */
+#congratsDisplay {
+    font-size: 25px;              /* Slightly larger font size */
+    color: white;               /* Set text color to #B8860B */
+    text-align: center;           /* Center align the text */
+    margin: 0px 0;              /* Add spacing above and below */
+    padding: 10px;                /* Padding for better aesthetics */
+    text-shadow: 
+        0 0 15px rgba(255, 215, 0, 1),  /* Bright gold glow */
+        0 0 25px rgba(255, 215, 0, 0.8), /* Stronger bright gold glow */
+        0 0 35px rgba(255, 215, 0, 0.5); /* Softer bright gold glow */
+        transform: translateY(-10px);
+        user-select: none; /* Prevent text selection */
+}
+
+#sprinkleContainer{
+    position: fixed; /* Make it fixed so it stays in view */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allow clicks to pass through */
+    overflow: hidden; /* Hide overflow */
+}
+
+.sprinkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.7; /* Slight transparency */
+}
+
+
+
+/* Animation for sprinkling */
+@keyframes sprinkle {
+    0% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(50px); }
+    100% { opacity: 0; transform: translateY(100px); }
+}
+
+#timeOptions {
+    display: flex;
+    gap: 5px; /* Space between options */
+}
+
+.timeOption {
+    cursor: pointer;
+    font-size: 20px; /* Increased font size */
+    font-weight: bold; /* Make text bold */
+    color: white; /* Default dull text color */
+    opacity: 0.6; /* Make the inactive options dull */
+    transition: opacity 0.3s; /* Smooth transition for hover */
+    padding: 0px 15px; /* Add padding for a better click area */
+    border-radius: 5px; /* Optional: Add border-radius for rounded corners */
+    transform: translateY(70px);
+    user-select: none; /* Prevent text selection */
+}
+
+.timeOption:hover {
+    opacity: 0.8; /* Brighten the text on hover */
+}
+
+.timeOption.active {
+    color: #B8860B; /* Bright text color for the active option */
+    opacity: 1; /* Full brightness for the active option */
+}
+
+
+#results {
+    position: absolute; /* Change from relative to absolute for fixed positioning */
+    bottom: 120px; /* Adjust distance from the bottom based on your layout */
+    left: 50%; /* Center horizontally */
+    transform: translate(-13cm,3.5cm); /* Center it properly */
+    padding: 30px; /* Padding around the text */
+    border-radius: 5px; /* Rounded corners */
+    color: #B8860B;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: left; /* Align text to the center */
+    z-index: 1000; /* Ensure it is on top */
+    user-select: none; /* Prevent text selection */
+}
+
+#results span {
+    display: block; /* Make each span a block to stack vertically */
+    margin: 15px 0; /* Space between items */
+}
+
+#restart {
+    font-size: 30px; /* Icon size */
+    color: #B8860B; /* Icon color */
+    position: inherit; /* Changed to relative to flow with the text */
+    margin: 10px auto; /* Center the button with space above and below */
+    display: block; /* Makes the button take up the full width for centering */
+    cursor: pointer; /* Pointer cursor */
+    transition: color 0.3s ease; /* Smooth color transition */
+    width: fit-content; /* Set width based on content */
+    text-align: center; /* Center the text inside the button */
+    user-select: none; /* Prevent text selection */
+    transform: translateY(10px);
+}
+
+#restart:hover {
+    color: goldenrod; /* Color change on hover */
+}
+
+
+.difficulty-container {
+    position: absolute; /* Change from relative to absolute for fixed positioning */
+    bottom: 70px; /* Adjust distance from the bottom */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%,40px); /* Center it properly */
+    display: flex; /* Align buttons horizontally */
+    gap: 10px; /* Space between buttons */
+    z-index: 1000; /* Ensure buttons are on top of other content */
+    justify-content: center; /* Center the buttons horizontally */
+    margin-bottom: 10px; /* Optional: Adjust margin for spacing */
+    user-select: none; /* Prevent text selection */
+}
+
+
+.toggle-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #B8860B;
+    color: white;
+    cursor: pointer;
+    margin: 0 10px; /* Space between buttons */
+    z-index: 10;
+}
+
+.toggle-button:hover {
+    background-color: goldenrod;
+}
+
+.toggle-button:active {
+    background-color: #FFD700; /* Darker gold for active state */
+}
+
+
+.difficulty-section {
+    border: 1px solid #ccc; /* Optional: border around each section */
+    border-radius: 10px; /* Rounded corners */
+    padding: 20px; /* Padding inside the sections */
+    width: 80%; /* Width of each section */
+    margin: 20px auto; /* Center the sections */
+    background-color: #f9f9f9; /* Background color */
+    text-align: left; /* Align text to the left */
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 120vh; /* Ensure the page is tall enough to scroll */
+    box-sizing: border-box;
+}
+
+
+footer {
+    background-color: 	#0f0f0f;
+    width: 96%;
+    height: 50px;
+    box-sizing: border-box;
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0; /* Hidden by default */
+    visibility: hidden; /* Ensure it's hidden initially */
+    transition: opacity 0.5s ease; /* Smooth fade-in effect */
+}
+
+
+.footer {
+    display: flex;
+    align-items: center; /* Center logos vertically */
+    justify-content: flex-end; /* Align logos to the right */
+    padding: 20px; /* Add padding around the footer */
+    background-color: #111; /* Adjust background color as needed */
+}
+
+.footer-link {
+    margin-left: 20px; /* Space between logos */
+}
+
+.footer-logo {
+    width: 40px; /* Set logo width */
+    height: auto; /* Maintain aspect ratio */
+    transition: transform 0.3s; /* Add a transition effect */
+    transform: translateY(-13px); /* Move logos up by 5px */
+}
+
+.footer-logo:hover {
+    transform: scale(1.1); /* Scale effect on hover */
+}
+
+/* Move mute button to the left */
+#muteButton {
+    position: absolute;
+    left: 40px; /* Distance from the left edge */
+    bottom: 2px; /* Align with the footer's bottom */
+    background: none; /* Remove background */
+    border: none; /* Remove border */
+    cursor: pointer; /* Change cursor to pointer */
+    z-index: 10; /* Ensure it appears above other elements */
+    user-select: none; /* Prevent text selection */
+}
+
+#speakerIcon {
+    width: 25px; /* Adjust size of the speaker icon */
+    height: auto; /* Maintain aspect ratio */
+    transition: transform 0.3s; /* Smooth scaling on hover */
+}
+
+#speakerIcon:hover {
+    transform: scale(1.1); /* Scale effect on hover */
+}
+
+/* Specific styles for each logo if needed */
+.discord-logo {
+    width: 65px; /* Set Discord logo width */
+    user-select: none; /* Prevent text selection */
+}
+
+.developer-logo {
+    width: 35px; /* Set Developer logo width */
+    user-select: none; /* Prevent text selection */
+}
+
+.gmail-logo {
+    width: 35px; /* Set Gmail logo width */
+    user-select: none; /* Prevent text selection */
+}
+
+
+/* Dialog box styling */
+.dialog-box {
+    display: none; /* Hidden by default */
+    position: absolute; /* Position the dialog relative to the footer */
+    z-index: 1000; /* Ensure it appears above other content */
+    bottom: 60px; /* Position the dialog above the logos */
+    right: -15px;
+    width: 260px; /* Decreased width */
+    height: 270px; /* Reduced height */
+    background-color: #fff; /* White background for good contrast */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Stronger shadow for depth */
+    border-radius: 12px; /* Rounded corners for modern look */
+    overflow: hidden; /* Hide overflow if content exceeds dialog height */
+    user-select: none; /* Prevent text selection */
+}
+
+/* Content inside dialog */
+.dialog-content {
+    padding: 10px 10px; /* Adjusted padding for compact space */
+    text-align: center; /* Last line aligned to the center */
+    text-align-last: center;
+    font-size: 14px; /* Slightly smaller font size for balance */
+    line-height: 1.2; /* Reduced line spacing for better fit */
+    color: #333; /* Darker text color for readability */
+    height: calc(100% - 150px); /* Adjusted content height for proper layout */
+    user-select: none; /* Prevent text selection */
+}
+
+
+/* Circular image styling */
+.dialog-image {
+    display: block;
+    margin: 0 auto 10px; /* Center the image and add margin at the bottom */
+    width: 110px; /* Slightly decreased image size */
+    height: 110px; /* Adjusted to fit the reduced height */
+    border-radius: 50%; /* Circular image */
+    object-fit: cover; /* Ensure the image covers the full area */
+}
+
+/* Close button styling */
+.close-dialog {
+    position: absolute;
+    top: 5px; /* Adjusted position for reduced height */
+    right: 10px; /* Adjusted for smaller box */
+    font-size: 18px; /* Slightly smaller close button */
+    color: #999; /* Light gray color for subtle close button */
+    cursor: pointer;
+    transition: color 0.3s ease; /* Smooth color transition on hover */
+}
+
+.close-dialog:hover {
+    color: #333; /* Darker color on hover for close button */
+}
+
+
+@media (orientation: portrait) and (max-width: 1100px) {
+        /* Set the body to allow vertical scrolling */
+        body {
+            min-height: 120vh; /* Increase the minimum height for more scrollability */
+            overflow-y: auto; /* Enable vertical scrolling */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Start from the top */
+            align-items: center;
+        }
+
+    #prompt-text {
+        font-size: 14px; /* Adjust font size for smaller screens */
+        padding-left: 25px; /* Decrease left padding */
+        padding-right: 25px; /* Decrease right padding */
+        margin-bottom: 10px; /* Increase or decrease margin to control space below */
+        transform: translateY(5px);
+        letter-spacing: normal; /* Reset any unintended letter-spacing */
+        word-spacing: normal; /* Reset any unintended word-spacing */
+        font-kerning: normal; /* Use normal font kerning */
+        display: block; /* Ensure proper block formatting */
+    }
+    
+    
+    .logo p {
+        color: rgb(60, 60, 60);
+        font-size: 11px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .footer {
+        flex-direction: row; /* Keep footer items in a row */
+        justify-content: center; /* Center footer items horizontally */
+        padding: 10px; /* Adjust padding */
+    }
+
+    .footer-link {
+        margin: 15px; /* Space out footer links */
+    }
+    .footer-logo {
+        width: 30px; /* Adjust logo size for mobile */
+        transition: transform 0.3s; /* Add a transition effect */
+    }
+
+    .footer-logo:hover {
+        transform: scale(1.1); /* Scale effect on hover */
+    }
+
+    .footer-logo:active {
+        transform: scale(1); /* Reset scaling on click */
+    }
+
+    .discord-logo {
+        width: 50px; /* Adjust size as needed */
+        height: auto; /* Maintain aspect ratio */
+    }
+
+    .developer-logo {
+        width: 35px; /* Set Developer logo width */
+    }
+    
+    .gmail-logo {
+        width: 35px; /* Set Gmail logo width */
+    }
+    
+
+    #muteButton {
+        position: relative;
+        left: 45px; /* Adjust distance from the left edge for smaller screens */
+        bottom: 13px; /* Align with the footer's bottom */
+    }
+
+    #speakerIcon {
+        width: 20px; /* Smaller size for the speaker icon on mobile */
+    }
+
+    
+
+    h2 {
+        font-size: 22px; /* Adjust heading font size for mobile */
+        margin: 10px 0; /* Space above/below heading */
+    }
+
+    p {
+        font-size: 13px; /* Adjust font size for paragraph */
+        margin: 5px ; /* Space above/below paragraphs */
+        padding: 0 10px; /* Add horizontal padding */
+        overflow-wrap: break-word; /* Prevent long words from overflowing */
+        word-wrap: break-word; /* Support for older browsers */
+        word-break: break-word; /* Break long words at the boundary */
+        overflow: hidden; /* Hide any overflow content */
+    }
+    
+
+    #results {
+        display: flex; /* Use flexbox for layout */
+        flex-direction: row; /* Arrange items in a row */
+        align-items: center; /* Align items vertically centered */
+        justify-content: center; /* Center items horizontally */
+        font-size: 14px; /* Adjust font size for smaller screens */
+        transform: translate(-4cm, -40px); /* Move up by 10px */
+        margin: 0 auto; /* Center the container */
+        gap: 30px; /* Space between items (adjust as needed) */
+        white-space: nowrap; /* Prevent items from wrapping to the next line */
+        z-index: 500;
+    }
+    
+    #restart {
+        font-size: 24px; /* Adjust font size for mobile view */
+        margin: 10px auto; /* Reduce the margin for mobile */
+        transform: translateY(50px); /* Ensure it does not shift vertically in mobile view */
+    }
+    .difficulty-container {
+        /* Keep buttons in a row */
+        flex-direction: row; /* Keep buttons in a row */
+        flex-wrap: wrap; /* Allow wrapping if needed */
+        z-index: 500;
+    }
+
+    .toggle-button {
+        width: auto; /* Set to auto for better sizing */
+        margin: 5px; /* Space between buttons */
+        padding: 12px; /* Increase padding for touch targets */
+        font-size: 18px; /* Adjust font size for buttons */
+        transform: translate(0,20px);
+    }
+     
+    .timeOption {
+        transform: translateY(55px);
+    }
+
+/* Styles for the dialog box */
+.dialog-box {
+    width: 250px; /* Decreased width */
+    height: 250px; /* Reduced height */
+    padding: 5px; /* Padding for spacing */
+    background-color: white; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+    display: none; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -110%); /* Center vertically */
+    overflow: hidden; /* Hide overflow */
+}
+
+/* Adjust dialog content styles */
+.dialog-content {
+    font-size: 14px; /* Font size for content */
+    line-height: 1.2; /* Reduced line spacing for better fit */
+    margin: 0; /* Remove margin to control height */
+    padding-bottom: 5px; /* Add padding to the bottom for spacing from the last line */
+}
+
+/* Adjust image styling */
+.dialog-image {
+    width: 50%; /* Make the image smaller */
+    height: auto; /* Maintain aspect ratio */
+    max-width: 100px; /* Limit max width of the image */
+    border-radius: 10px; /* Optional: Add rounded corners to the image */
+    margin: 5px auto; /* Center image with space above and below */
+    display: block; /* Ensure the image is block-level for proper spacing */
+}
+
+
+
+
+    .hidden {
+        display: none; /* Hide elements with this class */
+    }
+}
+
+
+@media (orientation: landscape) and (max-width: 950px) {
+    /* Set the body to allow vertical scrolling */
+    body {
+        min-height: 160vh; /* Increase the minimum height for more scrollability */
+        overflow-y: auto; /* Enable vertical scrolling */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; /* Start from the top */
+        align-items: center;
+    }
+    
+    /* Adjust other sections to fit properly in landscape */
+    .logo {
+        margin-top: 20px; 
+        transform: translateY(-10px);
+    }
+
+    .logo h1 {
+        font-size: 25px; /* Keep original size */
+        transform: translateY(-2px);
+    }
+
+    .logo p {
+        font-size: 10px; /* Keep original size */
+        transform: translateY(-10px);
+    }
+
+    #prompt-text {
+        font-size: 18px; /* Adjust font size for smaller screens */
+        padding-left: 10px; /* Decrease left padding */
+        padding-right: 10px; /* Decrease right padding */
+        margin-bottom: 20px; /* Increase or decrease margin to control space below */
+        transform: translateY(-10px);
+        letter-spacing: normal; /* Reset any unintended letter-spacing */
+        word-spacing: normal; /* Reset any unintended word-spacing */
+        font-kerning: normal; /* Use normal font kerning */
+        display: block; /* Ensure proper block formatting */
+    }
+
+    .typing-area {
+        margin-top: 15px;
+        width: 90%;
+    }
+
+    /* Ensure the results section is scrollable within the page */
+    #results {
+        position: relative;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-80%);
+        display: flex; /* Use flexbox for row alignment */
+        justify-content: flex-start; /* Align items to the start */
+        align-items: center; /* Align items vertically in the center */
+        font-size: 16px; /* Keep original size */
+        padding: 20px;
+        width: 70%;
+        margin: 0;
+        flex-wrap: wrap; /* Ensure items wrap if they overflow */
+        gap: 10px; /* Keep original gap */
+        z-index: 200;
+    }
+    
+    #results > * {
+        margin: 0 5px; /* Keep original margin */
+    }
+
+    #restart {
+
+        z-index:200 ;
+    }
+
+    /* Adjust the difficulty container so it's scrollable */
+    .difficulty-container {
+        position: relative;
+        bottom: auto;
+        left: 50%;
+        transform: translate(-80%,-190%);
+        gap: 5px;
+        z-index: 200;
+    }
+
+    .toggle-button {
+        padding: 8px 15px; /* Keep original padding */
+        font-size: 14px; /* Keep original size */
+    }
+
+    .timeOption {
+        transform: translateY(10px);
+    }
+
+    .footer {
+        flex-direction: row; /* Keep footer items in a row */
+        justify-content: center; /* Center footer items horizontally */
+        padding: 10px; /* Keep original padding */
+        z-index: 200; /* Higher z-index to keep it above the dialog */
+        position: relative; /* Ensure it's positioned relative to the body */
+    }
+
+    .footer-link {
+        margin: 15px; /* Space out footer links */
+    }
+
+    .footer-logo {
+        width: 30px; /* Keep original size */
+        transition: transform 0.3s; /* Add a transition effect */
+    }
+
+    .discord-logo {
+        width: 50px; /* Keep original size */
+        height: auto; /* Maintain aspect ratio */
+    }
+
+    .developer-logo {
+        width: 35px; /* Keep original size */
+    }
+    
+    .gmail-logo {
+        width: 35px; /* Keep original size */
+    }
+
+    #muteButton {
+        position: relative;
+        left: 15px; /* Keep original distance from the left edge */
+        bottom: 13px; /* Align with the footer's bottom */
+    }
+    
+    #speakerIcon {
+        width: 20px; /* Keep original size */
+    }
+     
+    /* Styles for the dialog box */
+    .dialog-box {
+        width: 200px; /* Keep original width */
+        height: 210px; /* Keep original height */
+        padding: 3px; /* Padding for spacing */
+        background-color: white; 
+        border-radius: 10px; 
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+        display: none; 
+        top: 50%; 
+        left: 50%; 
+        transform: translate(-50%, -125%); /* Center vertically */
+        overflow: hidden; /* Hide overflow */
+        text-align: center; /* Center text and inline elements */
+        z-index: 1000;
+    }
+
+    /* Adjust dialog content styles */
+    .dialog-content {
+        font-size: 11px; /* Keep original font size */
+        line-height: 1; /* Keep original line spacing */
+        margin: 0; /* Remove margin to control height */
+        padding-bottom: 3px; /* Add padding to the bottom for spacing from the last line */
+    }
+
+    /* Adjust image styling */
+    .dialog-image {
+        width: 50%; /* Make the image smaller */
+        height: auto; /* Maintain aspect ratio */
+        max-width: 100px; /* Limit max width of the image */
+        border-radius: 10px; /* Optional: Add rounded corners to the image */
+        margin: 3px auto; /* Center image with space above and below */
+        display: block; /* Ensure the image is block-level for proper spacing */
+    }
+}
+
