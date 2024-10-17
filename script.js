@@ -299,6 +299,7 @@ function startTest() {
 }
 
 // Function to end the test
+// Function to end the test
 function endTest() {
     clearInterval(timerInterval);
     
@@ -309,16 +310,25 @@ function endTest() {
     // Calculate WPM
     const wpm = Math.round((typedText.split(" ").length / timeTaken) * 60);
 
-    // Check if the typed text matches the prompt exactly (100% accuracy)
-    let correctCharacters = 0;
-    for (let i = 0; i < promptText.length; i++) {
-        if (i < typedText.length && typedText[i] === promptText[i]) {
-            correctCharacters++;
-        }
-    }
+// Check if the typed text matches the prompt exactly (100% accuracy)
+let correctCharacters = 0;
 
-    // Calculate accuracy
-    const accuracy = typedText.length > 0 ? ((correctCharacters / typedText.length) * 100).toFixed(2) : 100;
+// Remove spaces from both promptText and typedText for comparison
+const cleanedPromptText = promptText.replace(/\s/g, '');
+const cleanedTypedText = typedText.replace(/\s/g, '');
+
+// Loop through the cleaned prompt text to count correct characters
+for (let i = 0; i < cleanedPromptText.length; i++) {
+    if (i < cleanedTypedText.length && cleanedTypedText[i] === cleanedPromptText[i]) {
+        correctCharacters++;
+    }
+}
+
+// Calculate accuracy based on the total typed characters excluding spaces
+const typedCharacters = cleanedTypedText.length; // Exclude spaces from the count
+const accuracy = typedCharacters > 0 ? ((correctCharacters / typedCharacters) * 100).toFixed(2) : 100;
+
+
 
     // Display WPM and accuracy
     timeDisplay.innerText = `${timeTaken}s`; // Only show numeric time taken
@@ -358,6 +368,7 @@ function endTest() {
 
 
 }
+
 
 
 // Flag to control sprinkle creation
