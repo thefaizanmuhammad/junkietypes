@@ -438,44 +438,44 @@ function createSprinkle() {
 function calculateScore(wpm, accuracy, timeTaken, currentDifficulty) {
     let score = 0;
 
-    // If no typing is done or accuracy is zero, return a score of 0
-    if (wpm === 0 || accuracy === 0) {
+    // If no typing is done, accuracy is zero, or wpm is too low, return a score of 0
+    if (wpm === 0 || accuracy === 0 || wpm < 8) {
         return 0;
     }
 
     // Define mode-specific factors
-    const maxWPM = 100;
+    const maxWPM = 120;
     const maxTime = currentDifficulty === 'easy' ? 30 : (currentDifficulty === 'medium' ? 60 : 90);
-    const wpmWeight = currentDifficulty === 'easy' ? 0.6 : (currentDifficulty === 'medium' ? 0.5 : 0.4);
-    const timeWeight = currentDifficulty === 'easy' ? 40 : (currentDifficulty === 'medium' ? 30 : 20);
+    const wpmWeight = currentDifficulty === 'easy' ? 0.4 : (currentDifficulty === 'medium' ? 0.35 : 0.3);
+    const timeWeight = currentDifficulty === 'easy' ? 0.3 : (currentDifficulty === 'medium' ? 0.25 : 0.2);
     const accuracyWeight = currentDifficulty === 'easy' ? 0.3 : (currentDifficulty === 'medium' ? 0.25 : 0.2);
 
     // WPM contribution
     let wpmScore = Math.min(wpm, maxWPM);
-    score += (wpmScore * wpmWeight);
+    wpmScore = (wpmScore / maxWPM) * 100;
 
     // Time contribution (inversely related to time taken)
-    // Longer time taken results in lower score
-    let timeScore = Math.max(0, ((maxTime - timeTaken) / maxTime) * timeWeight);
-    score += timeScore;
+    let timeScore = Math.max(0, ((maxTime - timeTaken) / maxTime) * 100);
 
     // Accuracy contribution (ensure accuracy is between 0 and 100)
-    let accuracyScore = Math.min(Math.max(accuracy, 0), 100) * accuracyWeight;
-    score += accuracyScore;
+    let accuracyScore = Math.min(Math.max(accuracy, 0), 100);
+
+    // Calculate weighted score
+    score = (wpmScore * wpmWeight) + (timeScore * timeWeight) + (accuracyScore * accuracyWeight);
 
     // Adjust score based on accuracy conditions
     if (accuracy < 20) {
         return 0; // Score is 0 if accuracy is below 20
     } else if (accuracy < 85) {
-        return Math.min(19, Math.round(score)); // Score should be below 20
+        score = Math.min(80, score); // Score should be below 80 if accuracy is below 85
     }
+
+    // Normalize score to 0-100 range
+    score = Math.min(100, Math.max(0, score));
 
     // Return the total score, rounded to the nearest integer
     return Math.round(score);
 }
-
-
-
 
 // Timer update function
 function updateTime() {
