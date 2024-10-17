@@ -299,7 +299,6 @@ function startTest() {
 }
 
 // Function to end the test
-// Function to end the test
 function endTest() {
     clearInterval(timerInterval);
     
@@ -368,7 +367,6 @@ const accuracy = typedCharacters > 0 ? ((correctCharacters / typedCharacters) * 
 
 
 }
-
 
 
 // Flag to control sprinkle creation
@@ -440,23 +438,24 @@ function createSprinkle() {
 function calculateScore(wpm, accuracy, timeTaken, currentDifficulty) {
     let score = 0;
 
-    // If no typing is done, return a score of 0
-    if (wpm === 0) {
+    // If no typing is done or accuracy is zero, return a score of 0
+    if (wpm === 0 || accuracy === 0) {
         return 0;
     }
 
     // Define mode-specific factors
     const maxWPM = 100;
-    const maxTime = currentDifficulty === 'easy' ? 30 : 25;
-    const wpmWeight = currentDifficulty === 'easy' ? 0.6 : 0.5;
-    const timeWeight = currentDifficulty === 'easy' ? 40 : 30;
-    const accuracyWeight = currentDifficulty === 'easy' ? 0.3 : 0.2;
+    const maxTime = currentDifficulty === 'easy' ? 30 : (currentDifficulty === 'medium' ? 60 : 90);
+    const wpmWeight = currentDifficulty === 'easy' ? 0.6 : (currentDifficulty === 'medium' ? 0.5 : 0.4);
+    const timeWeight = currentDifficulty === 'easy' ? 40 : (currentDifficulty === 'medium' ? 30 : 20);
+    const accuracyWeight = currentDifficulty === 'easy' ? 0.3 : (currentDifficulty === 'medium' ? 0.25 : 0.2);
 
     // WPM contribution
     let wpmScore = Math.min(wpm, maxWPM);
     score += (wpmScore * wpmWeight);
 
-    // Time contribution
+    // Time contribution (inversely related to time taken)
+    // Longer time taken results in lower score
     let timeScore = Math.max(0, ((maxTime - timeTaken) / maxTime) * timeWeight);
     score += timeScore;
 
@@ -464,14 +463,17 @@ function calculateScore(wpm, accuracy, timeTaken, currentDifficulty) {
     let accuracyScore = Math.min(Math.max(accuracy, 0), 100) * accuracyWeight;
     score += accuracyScore;
 
-    // Ensure minimum score if accuracy is below 20%
+    // Adjust score based on accuracy conditions
     if (accuracy < 20) {
-        return Math.max(10, Math.round(score)); // Guarantee a minimum score of 10
+        return 0; // Score is 0 if accuracy is below 20
+    } else if (accuracy < 85) {
+        return Math.min(19, Math.round(score)); // Score should be below 20
     }
 
     // Return the total score, rounded to the nearest integer
     return Math.round(score);
 }
+
 
 
 
