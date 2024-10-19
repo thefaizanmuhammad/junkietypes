@@ -43,29 +43,41 @@ body {
 }
 
 .logo h1 {
-    color: goldenrod; 
+    color: goldenrod;
     font-size: 35px;
-    margin: 0;
-    margin-right: 10px;
     user-select: none; 
 }
 
+
+@keyframes extraordinary-swing {
+    0% { transform: rotate(0deg); }    
+    10% { transform: rotate(10deg); }    
+    30% { transform: rotate(-8deg); }  
+    50% { transform: rotate(6deg); }    
+    70% { transform: rotate(-4deg); }  
+    90% { transform: rotate(2deg); }    
+    100% { transform: rotate(0deg); }    
+}
+
+
+.logo-header img {
+    animation: extraordinary-swing 5s cubic-bezier(0.25, 1, 0.3, 1);
+    transform-origin: top center; 
+}
+
+
 .letter {
     display: inline-block;
-    transition: transform 0.1s ease; 
-    letter-spacing: -7px; 
+    animation: extraordinary-swing 5s cubic-bezier(0.25, 1, 0.3, 1); 
+    animation-delay: calc(0.2s * var(--letter-index)); 
+    transform-origin: top center;
+    letter-spacing: -1px; 
 }
 
 
-.letter:hover {
-    transform: rotate(-18deg); 
-}
-
-.logo h1 .types {
+.logo h1 .letter:nth-child(n+7) {
     color: white;
 }
-
-
 
 
 .logo p {
