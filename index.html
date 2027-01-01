@@ -1,123 +1,308 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Junkie Types</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS file -->
-    <link rel="icon" sizes="16x16" href="images/logo.png" type="image/png">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JunkieTypes — Typing Speed Test</title>
+    <meta
+      name="description"
+      content="Practice typing with fresh words and passages. Measure your speed, accuracy and consistency with timed or fixed-length typing tests."
+    />
+    <meta property="og:title" content="JunkieTypes — Typing Speed Test" />
+    <meta
+      property="og:description"
+      content="Test your typing speed, track your progress and practice at your own pace."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://junkietypes.vercel.app/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20shape-rendering%3D%22crispEdges%22%20viewBox%3D%220%200%2023%2020%22%3E%3Cpath%20fill%3D%22%239584ff%22%20d%3D%22M6%202h11v1h2v2h2v4h2v7h-4V7h-1V5h-2V4H7v1H5v2H4v9H0V9h2V5h2V3h2z%22%2F%3E%3Cpath%20fill%3D%22%23ffbd82%22%20d%3D%22M4%201h2v2h2v2h7V3h2V1h2v7h1v8h-2v2H5v-2H3V8h1z%22%2F%3E%3Cpath%20fill%3D%22%23ffedcc%22%20d%3D%22M5%208h13v1h1v6h-2v2H6v-2H4V9h1z%22%2F%3E%3Cpath%20fill%3D%22%23d36e68%22%20d%3D%22M5%204h1v1h1v2H5zM18%204h-1v1h-1v2h2zM5%2013h2v1H5zM16%2013h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%2320172d%22%20d%3D%22M7%2010h2v3H7zM14%2010h2v3h-2zM10%2013h3v1h-1v1h-1v-1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23b1a1ff%22%20d%3D%22M0%209h3v6H0zM20%209h3v6h-3z%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+    <script type="module" src="js/landscape.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h6M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-about" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.1" />
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 10l5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="m10 2-.6 2.4-2 .9-2.3-.9-2.2 3.9 1.8 1.6v4.2l-1.8 1.6 2.2 3.9 2.3-.9 2 .9L10 22h4l.6-2.4 2-.9 2.3.9 2.2-3.9-1.8-1.6V9.9l1.8-1.6-2.2-3.9-2.3.9-2-.9L14 2z"
+        />
+        <circle cx="12" cy="12" r="3.5" />
+      </symbol>
 
-</head>
-<body>
-<div class="background">
-    <div class="logo">
-        <div class="logo-header">
-            <img src="images/logo.png" alt="JunkieTypes Logo">
-            <h1>
-                <span class="letter" style="--letter-index: 1">J</span>
-                <span class="letter" style="--letter-index: 2">u</span>
-                <span class="letter" style="--letter-index: 3">n</span>
-                <span class="letter" style="--letter-index: 4">k</span>
-                <span class="letter" style="--letter-index: 5">i</span>
-                <span class="letter" style="--letter-index: 6">e</span>
-                
-                <!-- Breaking "Types" into individual letters for animation -->
-                <span class="letter" style="--letter-index: 7">T</span>
-                <span class="letter" style="--letter-index: 8">y</span>
-                <span class="letter" style="--letter-index: 9">p</span>
-                <span class="letter" style="--letter-index: 10">e</span>
-                <span class="letter" style="--letter-index: 11">s</span>
-            </h1>
+      <symbol id="i-restart" viewBox="0 0 24 24">
+        <path d="M3.5 11a8.5 8.5 0 1 1 2.2 7M3.5 4v7h7" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M9 21v-3.5c-3.6 1-3.6-2-5-2.5M15 21v-4a3 3 0 0 0-.8-2.2c3.1-.4 6.1-1.5 6.1-6a4.7 4.7 0 0 0-1.3-3.3c.2-.6.4-2.1-.2-3.3 0 0-1.3-.3-3.9 1.4a14 14 0 0 0-6 0C6.3 1.9 5 2.2 5 2.2c-.6 1.2-.4 2.7-.2 3.3a4.7 4.7 0 0 0-1.3 3.3c0 4.5 3 5.6 6.1 6A3 3 0 0 0 9 17"
+        />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="3" />
+        <path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h17M8 15l4-5 3 2 5-6" /></symbol>
+    </svg>
+
+    <header>
+      <nav aria-label="Main">
+        <h1>
+          <button id="home" aria-label="JunkieTypes, new test">
+            <img
+              alt=""
+              width="46"
+              height="40"
+              src="assets/logo.png"
+            /><svg viewBox="0 0 75 10" aria-hidden="true" class="wordmark" shape-rendering="crispEdges">
+              <path
+                fill="currentColor"
+                d="M1 0h5v1h-5zM3 1h2v1h-2zM3 2h2v1h-2zM3 3h2v1h-2zM3 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM1 7h3v1h-3zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM8 7h5v1h-5zM14 2h5v1h-5zM14 3h2v1h-2zM18 3h2v1h-2zM14 4h2v1h-2zM18 4h2v1h-2zM14 5h2v1h-2zM18 5h2v1h-2zM14 6h2v1h-2zM18 6h2v1h-2zM14 7h2v1h-2zM18 7h2v1h-2zM21 0h2v1h-2zM21 1h2v1h-2zM21 2h2v1h-2zM25 2h2v1h-2zM21 3h2v1h-2zM24 3h2v1h-2zM21 4h4v1h-4zM21 5h4v1h-4zM21 6h2v1h-2zM24 6h2v1h-2zM21 7h2v1h-2zM25 7h2v1h-2zM28 0h2v1h-2zM28 2h2v1h-2zM28 3h2v1h-2zM28 4h2v1h-2zM28 5h2v1h-2zM28 6h2v1h-2zM28 7h2v1h-2zM32 2h4v1h-4zM31 3h2v1h-2zM35 3h2v1h-2zM31 4h6v1h-6zM31 5h2v1h-2zM31 6h2v1h-2zM36 6h1v1h-1zM32 7h4v1h-4z"
+              />
+              <path
+                fill="var(--accent)"
+                d="M39 0h8v1h-8zM39 1h8v1h-8zM42 2h2v1h-2zM42 3h2v1h-2zM42 4h2v1h-2zM42 5h2v1h-2zM42 6h2v1h-2zM42 7h2v1h-2zM48 2h2v1h-2zM52 2h2v1h-2zM48 3h2v1h-2zM52 3h2v1h-2zM48 4h2v1h-2zM52 4h2v1h-2zM48 5h2v1h-2zM52 5h2v1h-2zM48 6h2v1h-2zM52 6h2v1h-2zM49 7h5v1h-5zM52 8h2v1h-2zM49 9h4v1h-4zM55 2h5v1h-5zM55 3h2v1h-2zM59 3h2v1h-2zM55 4h2v1h-2zM59 4h2v1h-2zM55 5h2v1h-2zM59 5h2v1h-2zM55 6h2v1h-2zM59 6h2v1h-2zM55 7h5v1h-5zM55 8h2v1h-2zM55 9h2v1h-2zM63 2h4v1h-4zM62 3h2v1h-2zM66 3h2v1h-2zM62 4h6v1h-6zM62 5h2v1h-2zM62 6h2v1h-2zM67 6h1v1h-1zM63 7h4v1h-4zM70 2h5v1h-5zM69 3h2v1h-2zM70 4h4v1h-4zM73 5h2v1h-2zM73 6h2v1h-2zM69 7h5v1h-5z"
+              />
+            </svg>
+          </button>
+        </h1>
+        <button id="history" aria-label="History">
+          <svg class="icon" aria-hidden="true"><use href="#i-history" /></svg>History
+        </button>
+        <div class="tools">
+          <button id="sound" class="icon-btn" title="Typing sound" aria-label="Typing sound">
+            <svg class="icon" aria-hidden="true"><use href="#i-mute" /></svg>
+          </button>
+          <button id="settings" class="icon-btn" title="Settings" aria-label="Settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg>
+          </button>
         </div>
-        <p>No distractions. Just you, the keyboard, and the flow.</p>
-    </div>
-</div>
-
-
-<!-- Typing Area -->
-<div class="typing-area" onclick="focusTypingArea()">
-    <p id="prompt-text">
-        <span id="text-cursor" contenteditable="true" spellcheck="false" onfocus="this.select()">This is a typing test. Type the text displayed here as fast and accurately as you can.</span>
-    </p>
-    <i id="restart" class="fas fa-redo" style="display: none; cursor: pointer;" title="Restart"></i>
-</div>
-
-<!-- Timer Selection -->
-<div id="timeOptions">
-    <span class="timeOption active" data-time="30">30</span> <!-- Set as active -->
-    <span class="timeOption" data-time="60">60</span>
-    <span class="timeOption" data-time="90">90</span>
-</div>
-
-
-
-<!-- Results Display -->
-<div id="results">
-    <span id="time">30s</span> <!-- Initialize timer to 30s -->
-    <span id="wpm">WPM: 0</span>
-    <span id="accuracy">Accuracy: 100%</span>
-</div>
-
-<div class="difficulty-container">
-    <button id="easyButton" class="toggle-button">Easy</button>
-    <button id="hardButton" class="toggle-button">Hard</button>
-</div>
- 
-
-    <div class="difficulty-section easy-section" style="display: none;">
-        <h2>Easy Section</h2>
-        <p>This is an easy typing paragraph for practice. Focus on accuracy and comfort.</p>
-        <p>Another easy paragraph to help you improve your typing skills.</p>
-    </div>
-    
-    <div class="difficulty-section hard-section" style="display: none;">
-        <h2>Hard Section</h2>
-        <p>This is a hard typing paragraph that includes complex vocabulary and structure.</p>
-        <p>Practice with this hard paragraph to challenge your typing abilities and speed.</p>
-    </div>
-    
-    <div id="scoreDisplay"></div>
-    <div id="congratsDisplay"></div>
-    <div id="sprinkleContainer"></div>
-    <audio id="clapAudio" src="audios/clapping.wav" preload="auto"></audio>
-
-    <footer>
-        <div class="footer">
-            <!-- Discord Logo Link -->
-            <a href="https://discord.gg/p5ae9FZt" target="_blank" class="footer-link">
-                <img src="images/discord.png" alt="Discord Logo" class="footer-logo discord-logo">
-            </a>
-    
-            <!-- Developer Logo Link with Dialog Box -->
-            <a href="#" class="footer-link" id="developer-logo-link">
-                <img src="images/developer.png" alt="Developer Logo" class="footer-logo developer-logo">
-            </a>
-    
-            <!-- Dialog box for Developer Logo -->
-            <div id="developer-dialog" class="dialog-box">
-                <div class="dialog-content">
-                    <span class="close-dialog" id="close-dialog">&times;</span>
-                    <img src="images/Me.jpg" alt="Small Image" class="dialog-image">
-                    <h2>Hi, I’m Faizan!</h2>
-                    <p>Welcome to my typing speed website! This simple project helps you practice and improve your typing skills. I hope you find it helpful!</p>
-                </div>
+      </nav>
+    </header>
+    <main>
+      <div class="workbench">
+        <section class="toolbar" aria-label="Test configuration">
+          <div>
+            <span class="sr">Test mode</span>
+            <div role="group" aria-label="Test mode" id="modes">
+              <button data-mode="time">Time</button>
+              <button data-mode="words">Words</button>
+              <button data-mode="passage">Passage</button>
             </div>
-    
-            <!-- Gmail Logo Link -->
-            <a href="mailto:faizanwaris311@gmail.com" class="footer-link">
-                <img src="images/gmail.png" alt="Gmail Logo" class="footer-logo gmail-logo">
-            </a>
-    
-            <!-- Mute Button -->
-            <button id="muteButton">
-                <img id="speakerIcon" src="images/unmute.png" alt="Mute/Unmute" />
+          </div>
+          <div>
+            <span class="sr" id="length-label">Duration</span>
+            <div role="group" aria-labelledby="length-label" id="lengths"></div>
+          </div>
+          <div>
+            <span class="sr">Difficulty</span>
+            <div role="group" aria-label="Difficulty" id="levels">
+              <button data-level="easy">Easy</button><button data-level="hard">Hard</button>
+            </div>
+          </div>
+        </section>
+        <section id="test" aria-label="Typing test">
+          <div class="stats">
+            <div class="counter">
+              <svg viewBox="0 0 16 16" class="metric" aria-hidden="true">
+                <path
+                  d="M2 0h12v2H2zM3 3h2v2h2v2H5V6H3zM11 3h2v3h-2v1H9V5h2zM7 7h2v2H7zM5 9h2v2H5v2H3v-3h2zM9 9h2v1h2v3h-2v-2H9zM2 14h12v2H2zM6 12h4v1H6z"
+                />
+              </svg>
+              <span id="counter-label" class="sr">Time left</span
+              ><strong><span id="count"></span><span id="unit"></span></strong>
+            </div>
+            <div>
+              <svg viewBox="0 0 16 16" class="metric" aria-hidden="true">
+                <path d="M8 0h5v2h-2v3H9v1h5v2h-2v2h-2v2H8v2H6v2H4v-3h1v-3h1V9H2V7h2V5h2V3h2z" /></svg
+              ><strong id="speed">0</strong><span>WPM</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 16 16" class="metric" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2zm0 2v2H3v6h2v2h6v-2h2V5h-2V3zm2 3h2v1h1v2H9v1H7V9H6V7h1z"
+                /></svg
+              ><strong id="accuracy">100%</strong><span>Acc</span>
+            </div>
+          </div>
+
+          <div class="prompt">
+            <div id="track">
+              <div id="scroll-layer">
+                <div id="lines" aria-hidden="true"></div>
+                <div id="caret"></div>
+              </div>
+              <textarea
+                id="input"
+                aria-label="Type the displayed words"
+                aria-describedby="reading"
+                rows="1"
+                autocapitalize="off"
+                spellcheck="false"
+                autocorrect="off"
+                autocomplete="off"
+                enterkeyhint="done"
+              ></textarea>
+              <div id="refocus" hidden>Tap or click here to resume</div>
+            </div>
+            <p id="reading" class="sr"></p>
+          </div>
+
+          <div class="under">
+            <span id="notice" role="status"></span>
+            <span id="guide" aria-label="Press Tab then Enter to restart"
+              ><kbd>Tab</kbd> + <kbd>Enter</kbd></span
+            >
+            <button
+              id="restart"
+              title="Restart test (Tab then Enter)"
+              aria-label="Restart test (Tab then Enter)"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-restart" /></svg>Restart
             </button>
-        </div>
+          </div>
+        </section>
+        <section id="result" aria-label="Test results" hidden>
+          <div class="result-title">
+            <h2>Test complete</h2>
+            <span id="summary"></span>
+          </div>
+          <div class="result-body">
+            <div class="primary">
+              <div>WPM<strong id="final-wpm"></strong></div>
+              <div>Accuracy<strong id="final-accuracy"></strong></div>
+            </div>
+            <div class="graph">
+              <div>
+                <svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg> Speed over time
+                <span id="best"></span>
+              </div>
+              <svg
+                id="plot"
+                viewBox="0 0 620 160"
+                role="img"
+                aria-label="Typing speed in words per minute over time"
+              ></svg>
+            </div>
+          </div>
+          <div class="breakdown">
+            <div>Raw WPM<b id="raw"></b></div>
+            <div>Correct / typed<b id="chars"></b></div>
+            <div>Mistakes<b id="mistakes"></b></div>
+            <div>Time<b id="elapsed"></b></div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="retry">
+              <svg class="icon" aria-hidden="true"><use href="#i-restart" /></svg>Retry text
+            </button>
+            <button class="btn accent" id="next">
+              Next test<svg class="icon" aria-hidden="true"><use href="#i-next" /></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <canvas id="landscape" aria-hidden="true" width="1" height="1"></canvas>
+      <div>
+        <button id="about">
+          <svg class="icon" aria-hidden="true"><use href="#i-about" /></svg>About
+        </button>
+        <a
+          href="https://github.com/thefaizanmuhammad/junkietypes"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a
+        >
+      </div>
     </footer>
-            <audio id="typingSound" src="audios/split-2.mp3" preload="auto"></audio>
-    
-    <script src="script.js"></script>   
-    
-</body>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-head">
+        <h2 id="panel-title"></h2>
+        <button class="icon-btn" id="close" title="Close" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-cross" /></svg>
+        </button>
+      </div>
+      <section id="settings-panel" hidden>
+        <label
+          >Text size<select id="size">
+            <option>small</option>
+            <option>medium</option>
+            <option>large</option>
+          </select></label
+        >
+        <label
+          >Caret<select id="caret-style">
+            <option>line</option>
+            <option>block</option>
+            <option>underline</option>
+          </select></label
+        >
+        <label>Smooth movement<input type="checkbox" id="smooth" /></label>
+        <label>City animation<input type="checkbox" id="animation" /></label>
+        <label>Typing sound<input type="checkbox" id="audio" /></label>
+        <label>Strict typing<input type="checkbox" id="strict" /></label>
+        <label>Punctuation<input type="checkbox" id="punctuation" /></label>
+        <label>Numbers<input type="checkbox" id="numbers" /></label>
+        <p id="settings-note"></p>
+      </section>
+
+      <section id="about-panel" hidden>
+        <div class="story">
+          <p>
+            I built JunkieTypes in 2024. It was my first website, and the project that got me started in
+            web development and software engineering.
+          </p>
+          <p>
+            Since then, I've revisited the code, rebuilt the typing engine and given the site a new look.
+            A lot has changed, but this is still the project where it all began.
+          </p>
+          <a href="https://faizanmuhammad.vercel.app/" target="_blank" rel="noopener noreferrer"
+            >Faizan Muhammad</a
+          >
+          <a href="mailto:faizanwaris311@gmail.com"
+            ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Contact</a
+          >
+        </div>
+        <details>
+          <summary>How the test works</summary>
+          <p>
+            Start typing to begin. Choose a timer, a word count or a passage. Press Space to advance and
+            Backspace to correct a mistake. Strict typing requires each key to match.
+          </p>
+          <p>
+            Five characters count as one word. WPM uses matching characters, while raw WPM includes
+            mistakes still in your text. Accuracy remembers mistyped keys even after you correct them.
+          </p>
+          <p>
+            The timer keeps running if you leave the page. Your last 100 results and preferences stay in
+            this browser.
+          </p>
+        </details>
+      </section>
+      <section id="history-panel" hidden>
+        <div id="history-rows"></div>
+      </section>
+    </dialog>
+    <noscript>Enable JavaScript to take a typing test.</noscript>
+  </body>
 </html>
